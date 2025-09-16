@@ -1,0 +1,476 @@
+<!--
+    Document: medications.html
+    Path: /public_html/careconnect/medications.html
+    Purpose: Complete medications management page for CareConnect v2
+    Created: 2025-09-12
+    Description: Frontend interface for managing patient medications with full CRUD functionality
+    Dependencies: Bootstrap 5.1.3, Font Awesome 6.0.0, medications.php
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medications - CareConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header id="navbar-placeholder"></header>
+    <div class="container-fluid mt-4">
+        <!-- Medications Page -->
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-pills"></i> Medication Management</h2>
+                    <button class="btn btn-primary" onclick="showAddMedicationModal()">
+                        <i class="fas fa-plus"></i> Add New Medication
+                    </button>
+                </div>
+
+                <!-- Medications Table -->
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped" id="medications-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Client</th>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Route</th>
+                                    <th>Pharmacy</th>
+                                    <th>Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medications-tbody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Medication Modal -->
+    <div class="modal fade" id="medication-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="medication-modal-title">Add New Medication</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="medication-form" onsubmit="saveMedication(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="medication-id" name="id">
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Client *</label>
+                                    <select class="form-control" id="client-id" name="client_id" required>
+                                        <option value="">Select Client</option>
+                                        <!-- Options loaded dynamically -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Medication Name *</label>
+                                    <input type="text" class="form-control" id="medication-name" name="medication_name" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Dosage</label>
+                                    <input type="text" class="form-control" id="dosage" name="dosage" placeholder="e.g. 10mg">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Frequency</label>
+                                    <input type="text" class="form-control" id="frequency" name="frequency" placeholder="e.g. Twice daily">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Route</label>
+                                    <select class="form-control" id="route" name="route">
+                                        <option value="">Select Route</option>
+                                        <option value="oral">Oral</option>
+                                        <option value="topical">Topical</option>
+                                        <option value="injection">Injection</option>
+                                        <option value="inhaled">Inhaled</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Pharmacy</label>
+                                    <input type="text" class="form-control" id="pharmacy" name="pharmacy" placeholder="Pharmacy name">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Prescribing Doctor</label>
+                                    <input type="text" class="form-control" id="prescribing-doctor" name="prescribing_doctor">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="date" class="form-control" id="start-date" name="start_date">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">End Date</label>
+                                    <input type="date" class="form-control" id="end-date" name="end_date">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Active</label>
+                                    <select class="form-control" id="is-active" name="is_active">
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Additional notes..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="save-medication-btn">Save Medication</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Medication Modal -->
+    <div class="modal fade" id="view-medication-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Medication Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="view-medication-content">
+                    <!-- Content loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/security-v2.js?v=final-fix"></script>
+    <script>
+        $(document).ready(function() {
+            checkLoginStatus().then(() => {
+                $('#navbar-placeholder').load('includes/navigation.html', function() {
+                    loadUserInfo(); 
+                    setupLogout();
+                    $('#nav-medications').addClass('active');
+                });
+            }).catch(err => console.error(err));
+        });
+        // Global variables
+        let medicationsData = [];
+        let clientsData = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadClients();
+            loadMedications();
+        });
+
+        // Load clients for dropdown
+        async function loadClients() {
+            try {
+                const response = await fetch('api/clients.php');
+                const result = await response.json();
+                
+                if (result.success) {
+                    clientsData = result.data;
+                    updateClientDropdown();
+                }
+            } catch (error) {
+                console.error('Error loading clients:', error);
+            }
+        }
+
+        function updateClientDropdown() {
+            const select = document.getElementById('client-id');
+            select.innerHTML = '<option value="">Select Client</option>';
+            
+            clientsData.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.id;
+                option.textContent = `${client.first_name} ${client.last_name}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Load medications
+        async function loadMedications() {
+            try {
+                const response = await fetch('api/medications.php');
+                const result = await response.json();
+                
+                if (result.success) {
+                    medicationsData = result.data;
+                    updateMedicationsTable();
+                } else {
+                    showNotification('Error loading medications: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error loading medications:', error);
+                showNotification('Error loading medications', 'error');
+            }
+        }
+
+        function updateMedicationsTable() {
+            const tbody = document.getElementById('medications-tbody');
+            tbody.innerHTML = '';
+
+            medicationsData.forEach(medication => {
+                const clientName = getClientName(medication.client_id);
+                const activeBadge = getActiveBadge(medication.is_active);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${medication.id}</td>
+                    <td>${clientName}</td>
+                    <td>${medication.medication_name}</td>
+                    <td>${medication.dosage || '-'}</td>
+                    <td>${medication.frequency || '-'}</td>
+                    <td>${medication.route || '-'}</td>
+                    <td>${medication.pharmacy || '-'}</td>
+                    <td>${activeBadge}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm me-1" onclick="viewMedication(${medication.id})" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-warning btn-sm me-1" onclick="editMedication(${medication.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMedication(${medication.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getClientName(clientId) {
+            const client = clientsData.find(c => c.id == clientId);
+            return client ? `${client.first_name} ${client.last_name}` : 'Unknown Client';
+        }
+
+        function getActiveBadge(isActive) {
+            return isActive == 1 ? '<span class="badge bg-success">Yes</span>' : '<span class="badge bg-danger">No</span>';
+        }
+
+        // Show Add Modal
+        function showAddMedicationModal() {
+            document.getElementById('medication-modal-title').textContent = 'Add New Medication';
+            document.getElementById('save-medication-btn').textContent = 'Save Medication';
+            document.getElementById('medication-form').reset();
+            document.getElementById('medication-id').value = '';
+            document.getElementById('is-active').value = '1'; // Default to active
+            
+            const modal = new bootstrap.Modal(document.getElementById('medication-modal'));
+            modal.show();
+        }
+
+        // Edit Medication
+        function editMedication(id) {
+            const medication = medicationsData.find(m => m.id == id);
+            if (!medication) {
+                showNotification('Medication not found', 'error');
+                return;
+            }
+
+            document.getElementById('medication-modal-title').textContent = 'Edit Medication';
+            document.getElementById('save-medication-btn').textContent = 'Update Medication';
+            
+            // Fill form with medication data
+            document.getElementById('medication-id').value = medication.id;
+            document.getElementById('client-id').value = medication.client_id;
+            document.getElementById('medication-name').value = medication.medication_name;
+            document.getElementById('dosage').value = medication.dosage || '';
+            document.getElementById('frequency').value = medication.frequency || '';
+            document.getElementById('route').value = medication.route || '';
+            document.getElementById('pharmacy').value = medication.pharmacy || '';
+            document.getElementById('prescribing-doctor').value = medication.prescribing_doctor || '';
+            document.getElementById('start-date').value = medication.start_date || '';
+            document.getElementById('end-date').value = medication.end_date || '';
+            document.getElementById('is-active').value = medication.is_active || '1';
+            document.getElementById('notes').value = medication.notes || '';
+
+            const modal = new bootstrap.Modal(document.getElementById('medication-modal'));
+            modal.show();
+        }
+
+        // View Medication
+        function viewMedication(id) {
+            const medication = medicationsData.find(m => m.id == id);
+            if (!medication) {
+                showNotification('Medication not found', 'error');
+                return;
+            }
+
+            const clientName = getClientName(medication.client_id);
+            
+            const content = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Client:</strong> ${clientName}</p>
+                        <p><strong>Medication:</strong> ${medication.medication_name}</p>
+                        <p><strong>Dosage:</strong> ${medication.dosage || 'Not specified'}</p>
+                        <p><strong>Frequency:</strong> ${medication.frequency || 'Not specified'}</p>
+                        <p><strong>Route:</strong> ${medication.route || 'Not specified'}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Active:</strong> ${getActiveBadge(medication.is_active)}</p>
+                        <p><strong>Pharmacy:</strong> ${medication.pharmacy || 'Not specified'}</p>
+                        <p><strong>Doctor:</strong> ${medication.prescribing_doctor || 'Not specified'}</p>
+                        <p><strong>Start Date:</strong> ${medication.start_date || 'Not specified'}</p>
+                        <p><strong>End Date:</strong> ${medication.end_date || 'Not specified'}</p>
+                    </div>
+                </div>
+                ${medication.notes ? `<p><strong>Notes:</strong><br>${medication.notes}</p>` : ''}
+                <hr>
+                <small class="text-muted">Created: ${medication.created_at || 'Unknown'} | Updated: ${medication.updated_at || 'Unknown'}</small>
+            `;
+
+            document.getElementById('view-medication-content').innerHTML = content;
+            
+            const modal = new bootstrap.Modal(document.getElementById('view-medication-modal'));
+            modal.show();
+        }
+
+        // Save Medication
+        async function saveMedication(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('medication-form');
+            const formData = new FormData(form);
+            const medicationId = document.getElementById('medication-id').value;
+            
+            // Convert FormData to JSON
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            try {
+                const url = medicationId ? `api/medications.php?id=${medicationId}` : 'api/medications.php';
+                const method = medicationId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification(medicationId ? 'Medication updated successfully!' : 'Medication added successfully!', 'success');
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('medication-modal'));
+                    modal.hide();
+                    
+                    // Reload data
+                    loadMedications();
+                } else {
+                    showNotification('Error saving medication: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error saving medication:', error);
+                showNotification('Error saving medication: ' + error.message, 'error');
+            }
+        }
+
+        // Delete Medication
+        async function deleteMedication(id) {
+            const medication = medicationsData.find(m => m.id == id);
+            if (!medication) {
+                showNotification('Medication not found', 'error');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete the medication "${medication.medication_name}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/medications.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('Medication deleted successfully!', 'success');
+                    loadMedications();
+                } else {
+                    showNotification('Error deleting medication: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting medication:', error);
+                showNotification('Error deleting medication: ' + error.message, 'error');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'info'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

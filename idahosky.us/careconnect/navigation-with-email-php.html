@@ -1,0 +1,64 @@
+<!-- 
+    File: navigation-with-email-php.html
+    Description: Navigation bar snippet with Email link for PHP pages
+    Instructions: Copy this navigation and replace your existing navigation in all CareConnect PHP pages
+-->
+
+<!-- Complete Navigation with Email Link for PHP Pages -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard.php">
+            <i class="fas fa-heart"></i> CareConnect
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.php">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="clients.php">Clients</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="caregivers.php">Caregivers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="appointments.php">Appointments</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="invoices.php">Invoices</a>
+                </li>
+                <!-- EMAIL LINK ALREADY ADDED HERE -->
+                <li class="nav-item">
+                    <a class="nav-link" href="emails.php">Emails</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 
+    HOW TO USE THIS:
+    
+    1. Copy the entire <nav> section above
+    2. Replace the existing <nav> section in each of your PHP pages:
+       - dashboard.php
+       - clients.php  
+       - caregivers.php
+       - appointments.php
+       - invoices.php
+       - Any other CareConnect PHP pages
+    
+    3. On each page, add "active" class to the current page's nav link
+       For example, on dashboard.php, change:
+       <a class="nav-link" href="dashboard.php">Dashboard</a>
+       to:
+       <a class="nav-link active" href="dashboard.php">Dashboard</a>
+    
+    The Email link is already included and will work on all pages.
+-->

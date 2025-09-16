@@ -1,0 +1,65 @@
+<?php
+// PATH: careconnect/includes/navigation.php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../config/database.php';
+
+// Default branding
+$companyName = "CareConnect";
+$companyLogo = "/careconnect/assets/img/logo/logo.png";
+
+try {
+    $stmt = $pdo->query("SELECT setting_key, setting_value FROM system_settings WHERE setting_key IN ('company_name','company_logo')");
+    $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+
+    if (!empty($settings['company_name'])) {
+        $companyName = htmlspecialchars($settings['company_name']);
+    }
+    if (!empty($settings['company_logo'])) {
+        $companyLogo = htmlspecialchars($settings['company_logo']);
+    }
+} catch (Exception $e) {
+    // Fallback to defaults if DB query fails
+}
+
+$userName = $_SESSION['user_name'] ?? 'Admin';
+?>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <!-- Logo + Company Name -->
+    <a class="navbar-brand d-flex align-items-center" href="/careconnect/">
+      <img src="<?php echo $companyLogo; ?>" alt="Logo" height="32" class="me-2">
+      <span><?php echo $companyName; ?></span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" id="nav-dashboard" href="/careconnect/"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-clients" href="/careconnect/clients.php"><i class="bi bi-people"></i> Clients</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-caregivers" href="/careconnect/caregivers.php"><i class="bi bi-person-badge"></i> Caregivers</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-appointments" href="/careconnect/appointments.php"><i class="bi bi-calendar-event"></i> Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-medications" href="/careconnect/medications.php"><i class="bi bi-capsule"></i> Medications</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-invoices" href="/careconnect/invoices.php"><i class="bi bi-receipt"></i> Invoices</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-reports" href="/careconnect/reports.php"><i class="bi bi-graph-up"></i> Reports</a></li>
+        <li class="nav-item"><a class="nav-link" id="nav-admin" href="/careconnect/admin.php"><i class="bi bi-gear"></i> Admin</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i> <?php echo htmlspecialchars($userName); ?>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/careconnect/profile.php">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/careconnect/logout.php">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,20 @@
+# Filename: careconnect/.htaccess
+# Simple security rules that won't break your system
+
+# Disable directory listing - IMPORTANT
+Options -Indexes
+
+# Set the default page
+DirectoryIndex index.html dashboard.html
+
+# Protect config directory
+<FilesMatch "^config">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect sensitive file types
+<FilesMatch "\.(sql|log|ini|conf|bak|old|sh)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

@@ -1,0 +1,5 @@
+[16-Sep-2025 17:29:49 UTC] Dashboard API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'start_time' in 'WHERE'
+[16-Sep-2025 17:30:15 UTC] Dashboard API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'start_time' in 'WHERE'
+[16-Sep-2025 17:31:30 UTC] Dashboard API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'start_time' in 'WHERE'
+[16-Sep-2025 17:31:39 UTC] Dashboard API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'start_time' in 'WHERE'
+[16-Sep-2025 17:32:14 UTC] Dashboard API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'start_time' in 'WHERE'

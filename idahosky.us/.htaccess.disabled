@@ -1,0 +1,23 @@
+# Filename: /public_html/idahosky.us/.htaccess
+# Root directory security settings
+
+# Disable directory listing - CRITICAL SECURITY
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(zip|tar|sql|log|sh|bak|old|config)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect .htaccess file itself
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent access to hidden files
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

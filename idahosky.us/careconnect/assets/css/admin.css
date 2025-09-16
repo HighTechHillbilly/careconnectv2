@@ -1,0 +1,40 @@
+/* PATH: careconnect/assets/css/admin.css */
+
+/* Admin Layout */
+.container-admin { display:flex; min-height:100vh; }
+nav.admin-sidebar { width:260px; background:#fff; border-right:1px solid #ddd; padding:10px; }
+
+/* Sidebar Menu */
+.menu-section { margin-bottom:10px; }
+.menu-header {
+  background:#f0f0f0;
+  cursor:pointer;
+  padding:10px;
+  font-weight:700;
+  border:1px solid #ddd;
+  border-radius:4px;
+}
+.menu-header:hover { background:#e6e6e6; }
+.menu-items { display:none; margin:0; padding:0; list-style:none; }
+.menu-items li { border-bottom:1px solid #eee; }
+.menu-items a {
+  display:block;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#333;
+  font-size:14px;
+}
+.menu-items a:hover { background:#f0f4ff; color:#004a99; }
+.menu-items a.active { background:#d9e7ff; color:#004a99; font-weight:600; }
+
+/* Main Content */
+main.admin-main { flex:1; padding:30px; background:#f4f6f9; }
+main h2 { color:#004a99; margin-top:0; }
+.card {
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:6px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+}
